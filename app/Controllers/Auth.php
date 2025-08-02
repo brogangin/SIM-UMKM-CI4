@@ -46,7 +46,6 @@ class Auth extends BaseController
             $username = $this->request->getPost('username');
             $password = $this->request->getPost('password');
 
-            // Debug: Check if we can connect to database
             if (!$this->userModel->db->tableExists('users')) {
                 return redirect()->back()->withInput()->with('error', 'Database connection error: users table not found');
             }
@@ -63,12 +62,8 @@ class Auth extends BaseController
                 return redirect()->back()->withInput()->with('error', 'User data incomplete');
             }
 
-            // For development: allow plain text passwords if they match
             $passwordMatch = false;
             if (password_verify($password, $user['password'])) {
-                $passwordMatch = true;
-            } elseif ($password === $user['password']) {
-                // For development only - plain text password
                 $passwordMatch = true;
             }
 
