@@ -17,7 +17,7 @@ class User extends Model
         'password',
         'nama',
         'email',
-        'no_telp',
+        'no_telepon',
         'role',
         'created_at',
     ];
