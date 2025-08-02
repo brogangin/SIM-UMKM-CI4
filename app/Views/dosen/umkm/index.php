@@ -5,7 +5,6 @@
     <div class="card">
         <div class="card-header">
             <h5 class="card-title">Tabel Daftar UMKM Binaan</h5>
-            <a href="<?= base_url(); ?>dosen/umkm/new" class="btn btn-primary">Tambah</a>
         </div>
         <div class="card-body">
             <table class="table table-striped" id="table1">
@@ -21,39 +20,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Sate Pak Yanto</td>
-                        <td>Kuliner</td>
-                        <td>Jl. Menanggal Selatan</td>
-                        <td>2022</td>
-                        <td>5</td>
-                        <td>27/05/2025</td>
-                        <td>
-                            <a href="<?= base_url(); ?>dosen/umkm/pelatihan" class="btn icon btn-primary"><i class="bi bi-arrow-right"></i></a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Luxcrylic</td>
-                        <td>Souvenir</td>
-                        <td>Jl. Kenjeran Utara</td>
-                        <td>2024</td>
-                        <td>12</td>
-                        <td>27/05/2025</td>
-                        <td>
-                            <a href="<?= base_url(); ?>dosen/umkm/pelatihan" class="btn icon btn-primary"><i class="bi bi-arrow-right"></i></a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Bakso Pak Aan</td>
-                        <td>Kuliner</td>
-                        <td>Jl. Kedurus</td>
-                        <td>2015</td>
-                        <td>5</td>
-                        <td>27/05/2025</td>
-                        <td>
-                            <a href="<?= base_url(); ?>dosen/umkm/pelatihan" class="btn icon btn-primary"><i class="bi bi-arrow-right"></i></a>
-                        </td>
-                    </tr>
+                    <?php if (!empty($umkm_list)): ?>
+                        <?php foreach ($umkm_list as $umkm): ?>
+                            <tr>
+                                <td><?= esc($umkm['nama_usaha']) ?></td>
+                                <td><?= esc($umkm['jenis_usaha']) ?></td>
+                                <td><?= esc($umkm['alamat']) ?></td>
+                                <td><?= $umkm['tahun_berdiri'] ?: '-' ?></td>
+                                <td><?= $umkm['jumlah_karyawan'] ?: '-' ?></td>
+                                <td><?= $umkm['tanggal_daftar'] ? date('d/m/Y', strtotime($umkm['tanggal_daftar'])) : '-' ?></td>
+                                <td>
+                                    <a href="<?= base_url('dosen/umkm/pelatihan/' . $umkm['umkm_id']) ?>" 
+                                       class="btn icon btn-primary" title="Jadwal Pelatihan">
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="7" class="text-center">Tidak ada UMKM binaan</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

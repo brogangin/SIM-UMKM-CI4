@@ -17,7 +17,7 @@
                                 <h6 class="text-muted font-semibold">
                                     Jumlah Program
                                 </h6>
-                                <h6 class="font-extrabold mb-0">112.000</h6>
+                                <h6 class="font-extrabold mb-0"><?= number_format($total_programs) ?></h6>
                             </div>
                         </div>
                     </div>
@@ -36,7 +36,7 @@
                                 <h6 class="text-muted font-semibold">
                                     Jumlah Pelatihan
                                 </h6>
-                                <h6 class="font-extrabold mb-0">183.000</h6>
+                                <h6 class="font-extrabold mb-0"><?= number_format($total_pelatihan) ?></h6>
                             </div>
                         </div>
                     </div>

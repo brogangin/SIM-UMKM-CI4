@@ -69,87 +69,95 @@
         </div>
         <div class="sidebar-menu">
             <ul class="menu">
-                <li class="sidebar-title">Menu Admin</li>
+                <?php $userRole = session()->get('role'); ?>
+                
+                <?php if ($userRole === 'admin'): ?>
+                    <li class="sidebar-title">Menu Admin</li>
 
-                <li class="sidebar-item <?= $active == "dashboard-admin" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>admin/dashboard" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "dashboard-admin" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>admin/dashboard" class="sidebar-link">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "data-users" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>admin/users" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Data Users</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "data-users" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>admin/users" class="sidebar-link">
+                            <i class="bi bi-person-fill"></i>
+                            <span>Data Users</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "data-umkm" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>admin/umkm" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Data UMKM</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "data-umkm" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>admin/umkm" class="sidebar-link">
+                            <i class="bi bi-shop"></i>
+                            <span>Data UMKM</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "data-program" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>admin/program" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Data Program</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "data-program" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>admin/program" class="sidebar-link">
+                            <i class="bi bi-clipboard-data"></i>
+                            <span>Data Program</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
 
-                <li class="sidebar-title">Menu Dosen</li>
+                <?php if ($userRole === 'dosen'): ?>
+                    <li class="sidebar-title">Menu Dosen</li>
 
-                <li class="sidebar-item <?= $active == "dashboard-dosen" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>dosen/dashboard" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "dashboard-dosen" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>dosen/dashboard" class="sidebar-link">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "program-binaan" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>dosen/program" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Data Program Binaan</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "program-binaan" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>dosen/program" class="sidebar-link">
+                            <i class="bi bi-clipboard-data"></i>
+                            <span>Data Program Binaan</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "umkm-binaan" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>dosen/umkm" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Data UMKM Binaan</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "umkm-binaan" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>dosen/umkm" class="sidebar-link">
+                            <i class="bi bi-shop"></i>
+                            <span>Data UMKM Binaan</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
 
-                <li class="sidebar-title">Menu UMKM</li>
+                <?php if ($userRole === 'umkm'): ?>
+                    <li class="sidebar-title">Menu UMKM</li>
 
-                <li class="sidebar-item <?= $active == "dashboard-umkm" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>umkm/dashboard" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "dashboard-umkm" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>umkm/dashboard" class="sidebar-link">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "profil-umkm" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>umkm/profil-umkm" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Profil UMKM</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "profil-umkm" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>umkm/profil-umkm" class="sidebar-link">
+                            <i class="bi bi-building"></i>
+                            <span>Profil UMKM</span>
+                        </a>
+                    </li>
 
-                <li class="sidebar-item <?= $active == "program-umkm" ? "active" : "" ?>">
-                    <a href="<?= base_url(); ?>umkm/program" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Program Binaan</span>
-                    </a>
-                </li>
+                    <li class="sidebar-item <?= $active == "program-umkm" ? "active" : "" ?>">
+                        <a href="<?= base_url(); ?>umkm/program" class="sidebar-link">
+                            <i class="bi bi-clipboard-check"></i>
+                            <span>Program Binaan</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
 
                 <li class="sidebar-title">Menu Akun</li>
 
                 <li class="sidebar-item <?= $active == "profil-akun" ? "active" : "" ?>">
                     <a href="<?= base_url(); ?>akun/profil" class="sidebar-link">
-                        <i class="bi bi-grid-fill"></i>
+                        <i class="bi bi-person-circle"></i>
                         <span>Profil User</span>
                     </a>
                 </li>

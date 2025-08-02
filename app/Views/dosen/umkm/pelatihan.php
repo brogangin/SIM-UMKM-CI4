@@ -18,33 +18,25 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Pelatihan presentasi kepada calon konsumen</td>
-                        <td>25/07/2025</td>
-                        <td>31/07/2025</td>
-                        <td>Persiapan</td>
-                        <td>
-                            <a href="" class="btn icon btn-warning"><i class="bi bi-pencil-square"></i></a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Membangun Brand Image</td>
-                        <td>25/07/2025</td>
-                        <td>31/07/2025</td>
-                        <td>Berlangsung</td>
-                        <td>
-                            <a href="" class="btn icon btn-warning"><i class="bi bi-pencil-square"></i></a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Pemilihan Target Pasar</td>
-                        <td>25/07/2025</td>
-                        <td>31/07/2025</td>
-                        <td>Selesai</td>
-                        <td>
-                            <a href="" class="btn icon btn-warning"><i class="bi bi-pencil-square"></i></a>
-                        </td>
-                    </tr>
+                    <?php if (!empty($pelatihan)): ?>
+                        <?php foreach ($pelatihan as $training): ?>
+                        <tr>
+                            <td><?= esc($training['judul']) ?></td>
+                            <td><?= date('d/m/Y', strtotime($training['tanggal'])) ?></td>
+                            <td><?= esc($training['lokasi']) ?></td>
+                            <td><?= esc($training['materi']) ?></td>
+                            <td>
+                                <span class="badge bg-<?= $training['status_program'] === 'persiapan' ? 'warning' : ($training['status_program'] === 'berlangsung' ? 'primary' : 'success') ?>">
+                                    <?= ucfirst($training['status_program']) ?>
+                                </span>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center">Tidak ada data pelatihan</td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

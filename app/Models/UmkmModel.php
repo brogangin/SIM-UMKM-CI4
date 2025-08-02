@@ -30,7 +30,7 @@ class UmkmModel extends Model
         'pemilik_id'     => 'required|integer',
         'nama_usaha'     => 'required|max_length[200]',
         'jenis_usaha'    => 'permit_empty|max_length[100]',
-        'tahun_berdiri'  => 'permit_empty|integer|greater_than[1900]|less_than_equal_to[' . date('Y') . ']',
+        'tahun_berdiri'  => 'permit_empty|integer|greater_than[1900]|less_than_equal_to[2030]',
         'jumlah_karyawan'=> 'permit_empty|integer|greater_than_equal_to[0]',
         'status_binaan'  => 'in_list[perbaikan,pending,aktif]',
         'tanggal_daftar' => 'permit_empty|valid_date'
@@ -51,7 +51,7 @@ class UmkmModel extends Model
         'tahun_berdiri' => [
             'integer'               => 'Tahun berdiri harus berupa angka',
             'greater_than'          => 'Tahun berdiri harus lebih dari 1900',
-            'less_than_equal_to'    => 'Tahun berdiri tidak boleh lebih dari tahun sekarang'
+            'less_than_equal_to'    => 'Tahun berdiri tidak boleh lebih dari 2030'
         ],
         'jumlah_karyawan' => [
             'integer'               => 'Jumlah karyawan harus berupa angka',
@@ -170,5 +170,25 @@ class UmkmModel extends Model
                    ->where('tahun_berdiri <=', $endYear)
                    ->orderBy('tahun_berdiri', 'ASC')
                    ->findAll();
+    }
+
+    // Get UMKM by dosen (simplified - return all active UMKM for now)
+    public function getUmkmByDosen($dosenId)
+    {
+        // For now, return all UMKM with active status
+        // Later we can implement proper program-based filtering when umkm_program table exists
+        try {
+            $builder = $this->db->table($this->table);
+            $builder->select('umkm.*, users.nama as nama_pemilik, users.email, users.no_telepon');
+            $builder->join('users', 'users.user_id = umkm.pemilik_id');
+            $builder->where('users.role', 'umkm');
+            $builder->where('umkm.status_binaan', 'aktif');
+            $builder->orderBy('umkm.tanggal_daftar', 'DESC');
+            
+            return $builder->get()->getResultArray();
+        } catch (\Exception $e) {
+            log_message('error', 'UmkmModel::getUmkmByDosen error: ' . $e->getMessage());
+            return [];
+        }
     }
 }

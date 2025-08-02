@@ -52,11 +52,6 @@ class ProgramBinaanModel extends Model
         ]
     ];
 
-    // Get programs by lecturer
-    public function getByDosen($dosenId)
-    {
-        return $this->where('dosen_id', $dosenId)->findAll();
-    }
 
     // Get programs by status
     public function getByStatus($status)
@@ -110,5 +105,56 @@ class ProgramBinaanModel extends Model
         }
         
         return $this->update($programId, ['status' => $status]);
+    }
+
+    // Get programs by dosen
+    public function getByDosen($dosenId)
+    {
+        return $this->where('dosen_id', $dosenId)
+                   ->orderBy('tanggal_mulai', 'DESC')
+                   ->findAll();
+    }
+
+    // Get program by dosen and ID
+    public function getByDosenAndId($dosenId, $programId)
+    {
+        return $this->where('dosen_id', $dosenId)
+                   ->where('program_id', $programId)
+                   ->first();
+    }
+
+    // Get programs by UMKM (simplified - return all programs for now)
+    public function getProgramsByUmkm($umkmId)
+    {
+        // For now, return all programs
+        // Later we can implement proper umkm_program table filtering
+        try {
+            $builder = $this->db->table($this->table);
+            $builder->select('program_binaan.*, users.nama as nama_dosen');
+            $builder->join('users', 'users.user_id = program_binaan.dosen_id');
+            $builder->orderBy('program_binaan.tanggal_mulai', 'DESC');
+            
+            return $builder->get()->getResultArray();
+        } catch (\Exception $e) {
+            log_message('error', 'ProgramBinaanModel::getProgramsByUmkm error: ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    // Get program by UMKM and ID (simplified)
+    public function getProgramByUmkmAndId($umkmId, $programId)
+    {
+        // For now, just get the program by ID
+        try {
+            $builder = $this->db->table($this->table);
+            $builder->select('program_binaan.*, users.nama as nama_dosen');
+            $builder->join('users', 'users.user_id = program_binaan.dosen_id');
+            $builder->where('program_binaan.program_id', $programId);
+            
+            return $builder->get()->getRowArray();
+        } catch (\Exception $e) {
+            log_message('error', 'ProgramBinaanModel::getProgramByUmkmAndId error: ' . $e->getMessage());
+            return null;
+        }
     }
 }
