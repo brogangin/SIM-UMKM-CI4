@@ -56,7 +56,11 @@
     <div class="card">
         <div class="card-header">
             <h5 class="card-title">Data Pelatihan Program</h5>
+<<<<<<< HEAD
             <a href="<?= base_url(); ?>admin/program/new" class="btn btn-primary">Tambah</a>
+=======
+            <a href="<?= base_url('dosen/program/' . $program['program_id'] . '/pelatihan/tambah') ?>" class="btn btn-primary">Tambah</a>
+>>>>>>> 83b8f8e (comit final)
         </div>
         <div class="card-body">
             <table class="table table-striped" id="table1">
@@ -70,6 +74,7 @@
                     </tr>
                 </thead>
                 <tbody>
+<<<<<<< HEAD
                     <tr>
                         <td>Pelatihan presentasi kepada calon konsumen</td>
                         <td>25/07/2025</td>
@@ -100,6 +105,29 @@
                             <a href="" class="btn icon btn-danger"><i class="bi bi-trash"></i></a>
                         </td>
                     </tr>
+=======
+                    <?php if (!empty($pelatihans)): ?>
+                        <?php foreach ($pelatihans as $pelatihan): ?>
+                            <tr>
+                                <td><?= esc($pelatihan['judul']) ?></td>
+                                <td><?= date('d/m/Y', strtotime($pelatihan['tanggal'])) ?></td>
+                                <td><?= esc($pelatihan['lokasi']) ?></td>
+                                <td><?= esc($pelatihan['materi']) ?></td>
+                                <td>
+                                    <a href="<?= base_url('dosen/program/' . $program['program_id'] . '/pelatihan/edit/' . $pelatihan['pelatihan_id']) ?>" class="btn icon btn-warning"><i class="bi bi-pencil-square"></i></a>
+                                    <form action="<?= base_url('dosen/program/' . $program['program_id'] . '/pelatihan/hapus/' . $pelatihan['pelatihan_id']) ?>" method="post" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus pelatihan ini?');">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn icon btn-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php endforeach ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center">Belum ada pelatihan</td>
+                        </tr>
+                    <?php endif ?>
+>>>>>>> 83b8f8e (comit final)
                 </tbody>
             </table>
         </div>

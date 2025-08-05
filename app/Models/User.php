@@ -17,7 +17,11 @@ class User extends Model
         'password',
         'nama',
         'email',
+<<<<<<< HEAD
         'no_telp',
+=======
+        'no_telepon',
+>>>>>>> 83b8f8e (comit final)
         'role',
         'created_at',
     ];

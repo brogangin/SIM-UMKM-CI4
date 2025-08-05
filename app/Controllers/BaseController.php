@@ -59,4 +59,76 @@ abstract class BaseController extends Controller
         $this->User = new User;
         // E.g.: $this->session = service('session');
     }
+
+    /**
+     * Check if user is logged in
+     */
+    protected function isLoggedIn()
+    {
+        return session()->get('isLoggedIn') === true;
+    }
+
+    /**
+     * Get current user data from session
+     */
+    protected function getCurrentUser()
+    {
+        if ($this->isLoggedIn()) {
+            return [
+                'user_id' => session()->get('user_id'),
+                'username' => session()->get('username'),
+                'nama' => session()->get('nama'),
+                'role' => session()->get('role')
+            ];
+        }
+        return null;
+    }
+
+    /**
+     * Check if user has specific role
+     */
+    protected function hasRole($role)
+    {
+        return session()->get('role') === $role;
+    }
+
+    /**
+     * Require authentication - redirect to login if not logged in
+     */
+    protected function requireAuth()
+    {
+        if (!$this->isLoggedIn()) {
+            return redirect()->to('/')->with('error', 'Silakan login terlebih dahulu');
+        }
+        return null;
+    }
+
+    /**
+     * Require specific role - redirect with error if user doesn't have required role
+     */
+    protected function requireRole($requiredRole)
+    {
+        $authCheck = $this->requireAuth();
+        if ($authCheck) return $authCheck;
+
+        if (!$this->hasRole($requiredRole)) {
+            return redirect()->to('/')->with('error', 'Anda tidak memiliki akses ke halaman ini');
+        }
+        return null;
+    }
+
+    /**
+     * Require any of the specified roles
+     */
+    protected function requireAnyRole($roles)
+    {
+        $authCheck = $this->requireAuth();
+        if ($authCheck) return $authCheck;
+
+        $currentRole = session()->get('role');
+        if (!in_array($currentRole, $roles)) {
+            return redirect()->to('/')->with('error', 'Anda tidak memiliki akses ke halaman ini');
+        }
+        return null;
+    }
 }

@@ -14,6 +14,7 @@
                         <th>Tanggal</th>
                         <th>Lokasi</th>
                         <th>Materi</th>
+<<<<<<< HEAD
                         <th>Progres</th>
                     </tr>
                 </thead>
@@ -45,6 +46,31 @@
                             <a href="" class="btn icon btn-warning"><i class="bi bi-pencil-square"></i></a>
                         </td>
                     </tr>
+=======
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!empty($pelatihan)): ?>
+                        <?php foreach ($pelatihan as $training): ?>
+                            <tr>
+                                <td><?= esc($training['judul']) ?></td>
+                                <td><?= date('d/m/Y', strtotime($training['tanggal'])) ?></td>
+                                <td><?= esc($training['lokasi']) ?></td>
+                                <td><?= esc($training['materi']) ?></td>
+                                <td>
+                                    <a href="<?= base_url('dosen/umkm/progres/' . $umkm_id . '/' . $training['pelatihan_id']) ?>" class="btn btn-success btn-sm">
+                                        <i class="bi bi-clipboard-check"></i> Progres
+                                    </a>
+                                    <a href="<?= base_url('dosen/umkm/kehadiran/' . $umkm_id . '/' . $training['pelatihan_id']) ?>" class="btn btn-info btn-sm">
+                                        <i class="bi bi-person-check"></i> Kehadiran
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                    <?php endif; ?>
+>>>>>>> 83b8f8e (comit final)
                 </tbody>
             </table>
         </div>

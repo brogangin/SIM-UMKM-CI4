@@ -18,6 +18,7 @@
                     </tr>
                 </thead>
                 <tbody>
+<<<<<<< HEAD
                     <tr>
                         <td>Digital Marketing</td>
                         <td>25/07/2025</td>
@@ -45,6 +46,29 @@
                             <a href="<?= base_url(); ?>umkm/program/detail" class="btn icon btn-info"><i class="bi bi-arrow-right"></i></a>
                         </td>
                     </tr>
+=======
+                    <?php if (!empty($programs)): ?>
+                        <?php foreach ($programs as $program): ?>
+                        <tr>
+                            <td><?= esc($program['nama_program']) ?></td>
+                            <td><?= $program['tanggal_mulai'] ? date('d/m/Y', strtotime($program['tanggal_mulai'])) : '-' ?></td>
+                            <td><?= $program['tanggal_selesai'] ? date('d/m/Y', strtotime($program['tanggal_selesai'])) : '-' ?></td>
+                            <td>
+                                <span class="badge bg-<?= $program['status'] === 'persiapan' ? 'warning' : ($program['status'] === 'berlangsung' ? 'primary' : 'success') ?>">
+                                    <?= ucfirst($program['status']) ?>
+                                </span>
+                            </td>
+                            <td>
+                                <a href="<?= base_url(); ?>umkm/program/detail/<?= $program['program_id'] ?>" class="btn icon btn-info"><i class="bi bi-arrow-right"></i></a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center">Tidak ada program binaan tersedia</td>
+                        </tr>
+                    <?php endif; ?>
+>>>>>>> 83b8f8e (comit final)
                 </tbody>
             </table>
         </div>
